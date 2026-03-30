@@ -1,0 +1,22 @@
+# Terraform 
+terraform init
+terraform validate
+terraform plan
+terraform apply
+
+# EKS cluster
+aws eks update-kubeconfig --region us-east-1 --name private-eks-cluster
+
+# kubectl
+kubectl get nodes
+kubectl apply -f k8s/tomcat.yaml
+kubectl apply -f k8s/haproxy.yaml
+kubectl get pods -A
+kubectl get svc -A
+
+# Access HAProxy via NodePort
+kubectl port-forward svc/haproxy-service 9090:80
+
+# Access the applicaiton in browser
+curl localhost:9090
+
